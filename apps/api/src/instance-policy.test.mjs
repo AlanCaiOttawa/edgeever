@@ -66,7 +66,6 @@ describe("instance policy hooks (P0/P1)", () => {
       EDGE_EVER_CLOUD_NAME: "EdgeEver Cloud",
       EDGE_EVER_CLOUD_PLAN: "pro",
       EDGE_EVER_CLOUD_TRIAL: "true",
-      EDGE_EVER_CLOUD_TRIAL_ENDS_AT: "2027-01-21T00:00:00.000Z",
       EDGE_EVER_CLOUD_BILLING_URL: "https://app.edgeever.app/_cloud/billing",
     });
     try {
@@ -108,7 +107,6 @@ describe("instance policy hooks (P0/P1)", () => {
         name: "EdgeEver Cloud",
         planCode: "pro",
         isTrial: true,
-        trialEndsAt: "2027-01-21T00:00:00.000Z",
         billingUrl: "https://app.edgeever.app/_cloud/billing",
       });
     } finally {

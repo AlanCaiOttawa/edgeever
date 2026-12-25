@@ -389,8 +389,6 @@ export type CloudInstanceInfo = {
   planCode?: string | null;
   /** Whether the workspace is currently in a trial period. */
   isTrial?: boolean;
-  /** Optional ISO-8601 timestamp when the current trial ends. */
-  trialEndsAt?: string | null;
   /** Optional billing / plan management URL (HTTPS URL or same-origin path). */
   billingUrl?: string | null;
 };
@@ -399,10 +397,6 @@ export type AuthSession = {
   authRequired: boolean;
   authenticated: boolean;
   demoMode: boolean;
-  publicShareOrigin?: string | null;
-  publicSharingEnabled?: boolean;
-  readOnly?: boolean;
-  allowExternalObjectStorage?: boolean;
   user: AuthUser | null;
   sessionToken?: string;
   /** Signed in with a recovery code: only TOTP rebinding is allowed until done. */

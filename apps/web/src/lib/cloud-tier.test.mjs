@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { computeTrialDaysRemaining, getCloudTierBadgeClassName, resolveCloudTierKind } from "./cloud-tier.ts";
+import { getCloudTierBadgeClassName, resolveCloudTierKind } from "./cloud-tier.ts";
 
 describe("cloud tier resolution", () => {
   test("distinguishes trial, free, pro, ultra, and fallback cloud tiers", () => {
@@ -18,14 +18,5 @@ describe("cloud tier resolution", () => {
       expect(cls).not.toContain("green");
     }
     expect(getCloudTierBadgeClassName("ultra")).toContain("bg-[#2a3037]");
-  });
-
-  test("computes remaining trial days cleanly and handles invalid or expired dates", () => {
-    const now = Date.parse("2026-12-25T00:00:00.000Z");
-    expect(computeTrialDaysRemaining("2027-01-21T00:00:00.000Z", now)).toBe(27);
-    expect(computeTrialDaysRemaining("2026-12-25T01:00:00.000Z", now)).toBe(1);
-    expect(computeTrialDaysRemaining("2026-12-24T00:00:00.000Z", now)).toBe(0);
-    expect(computeTrialDaysRemaining(null, now)).toBeNull();
-    expect(computeTrialDaysRemaining("not-a-date", now)).toBeNull();
   });
 });
